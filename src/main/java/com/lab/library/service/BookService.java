@@ -49,6 +49,10 @@ public class BookService {
 
   
     public List<Book> searchByTitle(String query) {
+        if (query == null) {
+            return List.of();
+        }
+
         return repository.findAll().stream()
                 .filter(b -> b.getTitle().toLowerCase().contains(query.toLowerCase()))
                 .toList();
